@@ -278,6 +278,25 @@
         border-radius: 6px; padding: 3px 9px;
       }
       .shop-card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
+      .shop-desc { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+      .shop-list { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+      .shop-list li {
+        position: relative; padding-left: 22px;
+        font-size: 14px; line-height: 1.45; color: var(--ink);
+      }
+      .shop-list li::before {
+        content: "✓"; position: absolute; left: 0; top: 0;
+        color: var(--orange-ink); font-weight: 700;
+      }
+      .shop-for { margin: 2px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+      .shop-for strong { color: var(--ink); }
+      .shop-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; padding: 0; list-style: none; }
+      .shop-index a {
+        display: inline-block; padding: 8px 14px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none;
+      }
+      .shop-index a:hover { border-color: var(--orange); color: var(--orange-ink); }
       .shop-foot {
         margin-top: auto; padding-top: 10px;
         display: flex; align-items: center; gap: 14px;
@@ -540,7 +559,13 @@
 
       <section id="produtos" aria-labelledby="produto-titulo">
         <div class="sec-head"><span class="sec-num">02</span><h2 id="produto-titulo">Produtos para comprar agora</h2></div>
-        <p class="sec-sub">Escolhe o que tu precisas, clica e compra direto: pagamento seguro e acesso liberado na hora, sem esperar atendimento.</p>
+        <p class="sec-sub">São 16 produtos no total: 1 planilha em destaque, 5 guias, 4 checklists e kits, 3 planilhas e 3 calculadoras. Escolhe o que tu precisas, clica e compra direto: pagamento seguro e acesso liberado na hora, sem esperar atendimento.</p>
+        <ul class="shop-index">
+          <li><a href="#guias">Guias práticos · 5</a></li>
+          <li><a href="#checklists">Checklists e kits · 4</a></li>
+          <li><a href="#planilhas">Planilhas · 3</a></li>
+          <li><a href="#calculadoras">Calculadoras · 3</a></li>
+        </ul>
 
         <div class="product">
           <span class="tag">Planilha pronta</span>
@@ -559,93 +584,198 @@
           <p class="alt"><a href="https://wa.me/5587996349753?text=Ol%C3%A1%20Alysson%2C%20vim%20pelo%20Instagram%20e%20quero%20saber%20se%20a%20Planilha%20de%20Or%C3%A7amento%20serve%20para%20minha%20obra." target="_blank" rel="noopener">Não sabes se serve para tua obra? Pergunta antes de comprar →</a></p>
         </div>
 
-        <h3 class="shop-group">Guias práticos</h3>
+        <h3 class="shop-group" id="guias">Guias práticos</h3>
         <div class="shop-grid">
           <div class="shop-card">
             <span class="cat">Guia</span>
             <h3>Como Economizar na Obra sem Perder Qualidade</h3>
+            <p class="shop-desc">Onde dá para cortar custo de verdade — e onde economizar hoje vira retrabalho e gasto dobrado amanhã.</p>
+            <ul class="shop-list">
+              <li>Onde economizar sem comprometer a estrutura</li>
+              <li>Os cortes que parecem baratos e saem caros</li>
+              <li>Ordem certa de compra para não pagar mais caro</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai construir ou reformar com orçamento apertado.</p>
             <div class="shop-foot"><span class="shop-price">R$ 19,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/SImOaVS" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Guia</span>
             <h3>Como Ler um Projeto sem Ser Engenheiro</h3>
+            <p class="shop-desc">Entende a planta da tua casa antes de aprovar: medidas, símbolos e o que conferir para não descobrir o erro com a parede já levantada.</p>
+            <ul class="shop-list">
+              <li>O que cada desenho e símbolo quer dizer</li>
+              <li>Como conferir medidas, portas e janelas na planta</li>
+              <li>Perguntas certas para fazer ao profissional</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> recebeu um projeto e quer aprovar com segurança.</p>
             <div class="shop-foot"><span class="shop-price">R$ 19,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/SKuRfLM" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Guia</span>
             <h3>21 Erros que Encarecem sua Reforma</h3>
+            <p class="shop-desc">Os erros mais comuns que fazem a reforma estourar o orçamento — para tu fugires deles antes de quebrar a primeira parede.</p>
+            <ul class="shop-list">
+              <li>Erros de planejamento que dobram o custo</li>
+              <li>Onde a reforma costuma travar e atrasar</li>
+              <li>O que decidir antes de chamar a equipe</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai reformar casa, banheiro, cozinha ou ponto comercial.</p>
             <div class="shop-foot"><span class="shop-price">R$ 14,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/InkcdKB" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Guia</span>
             <h3>Comprar Terreno sem Cair em Armadilha</h3>
+            <p class="shop-desc">Terreno barato pode esconder problema caro. O que verificar em documento, divisa e terreno antes de assinar e pagar.</p>
+            <ul class="shop-list">
+              <li>Documentos e registros para conferir antes da compra</li>
+              <li>Divisas, medidas e área real do lote</li>
+              <li>Sinais de terreno que vai dar problema na obra</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> está escolhendo lote para construir ou investir.</p>
             <div class="shop-foot"><span class="shop-price">R$ 24,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/9aOkxaZ" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Guia</span>
             <h3>Fundação sem Dor de Cabeça</h3>
+            <p class="shop-desc">A etapa que sustenta tudo e que ninguém vê depois de pronta: entende os tipos de fundação e o que exigir na execução.</p>
+            <ul class="shop-list">
+              <li>Tipos de fundação e quando cada um serve</li>
+              <li>Por que o solo manda na escolha</li>
+              <li>O que fiscalizar antes de cobrir a fundação</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai começar a construir e não quer trinca depois.</p>
             <div class="shop-foot"><span class="shop-price">R$ 24,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/dpvNXHZ" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
         </div>
 
-        <h3 class="shop-group">Checklists e kits</h3>
+        <h3 class="shop-group" id="checklists">Checklists e kits</h3>
         <div class="shop-grid">
           <div class="shop-card">
             <span class="cat">Checklist</span>
             <h3>Checklist da Obra por Etapa</h3>
+            <p class="shop-desc">Lista de conferência etapa por etapa, da fundação ao acabamento, para nada ficar para trás nem ser refeito.</p>
+            <ul class="shop-list">
+              <li>O que conferir em cada fase da obra</li>
+              <li>Itens que costumam ser esquecidos e custam caro</li>
+              <li>Para acompanhar a equipe sem ser engenheiro</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> está tocando a própria obra ou fiscalizando a equipe.</p>
             <div class="shop-foot"><span class="shop-price">R$ 9,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/EhlUCiz" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Kit</span>
             <h3>Kit Regularização de Imóvel</h3>
+            <p class="shop-desc">Casa construída sem projeto ou sem alvará? O caminho para deixar o imóvel regular e pronto para vender ou financiar.</p>
+            <ul class="shop-list">
+              <li>Documentos que tu vais precisar reunir</li>
+              <li>Ordem dos passos, sem ir e voltar à toa</li>
+              <li>O que trava a regularização e como evitar</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> tem imóvel irregular e quer resolver de vez.</p>
             <div class="shop-foot"><span class="shop-price">R$ 29,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/hO96EvA" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Checklist</span>
             <h3>Checklist de Vistoria e Entrega de Imóvel</h3>
+            <p class="shop-desc">Confere o imóvel item por item na entrega ou na compra, e registra o problema antes de assinar — não depois.</p>
+            <ul class="shop-list">
+              <li>O que testar em elétrica, hidráulica e acabamento</li>
+              <li>Como registrar defeito para cobrar a correção</li>
+              <li>Serve para imóvel novo, usado ou alugado</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai receber, comprar ou alugar um imóvel.</p>
             <div class="shop-foot"><span class="shop-price">R$ 19,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/rIQFLoq" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Kit</span>
             <h3>Kit de Modelos da Obra</h3>
+            <p class="shop-desc">Modelos prontos para preencher e usar no dia a dia da obra, sem começar cada documento do zero.</p>
+            <ul class="shop-list">
+              <li>Modelos de uso direto na rotina da obra</li>
+              <li>Organiza acordo, registro e controle</li>
+              <li>Preenche, imprime ou usa no celular</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> toca obra própria ou trabalha com obra para clientes.</p>
             <div class="shop-foot"><span class="shop-price">R$ 29,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/rB8xp66" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
         </div>
 
-        <h3 class="shop-group">Planilhas</h3>
+        <h3 class="shop-group" id="planilhas">Planilhas</h3>
         <div class="shop-grid">
           <div class="shop-card">
             <span class="cat">Planilha</span>
             <h3>Planilha de Controle de Materiais da Obra</h3>
+            <p class="shop-desc">Controla o que entrou, o que foi usado e o que ainda falta comprar — sem material sumindo nem obra parada esperando entrega.</p>
+            <ul class="shop-list">
+              <li>Entrada, uso e saldo de cada material</li>
+              <li>Alerta do que precisa comprar antes de faltar</li>
+              <li>Acaba com a compra repetida e o desperdício</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> compra o material da própria obra ou da obra de cliente.</p>
             <div class="shop-foot"><span class="shop-price">R$ 27,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/VqpFvzQ" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Planilha</span>
             <h3>Planilha de Cronograma Físico-Financeiro</h3>
+            <p class="shop-desc">Liga o prazo ao dinheiro: quanto cada etapa custa e quando o gasto acontece, para o caixa não apertar no meio da obra.</p>
+            <ul class="shop-list">
+              <li>Etapas da obra com prazo e custo lado a lado</li>
+              <li>Quanto tu precisas ter em cada mês</li>
+              <li>Prevê o aperto de caixa antes dele chegar</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> quer planejar a obra sem ficar sem dinheiro no meio.</p>
             <div class="shop-foot"><span class="shop-price">R$ 27,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/ATne7aL" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Planilha</span>
             <h3>Planilha de Orçamento de Reforma Cômodo a Cômodo</h3>
+            <p class="shop-desc">Orçamento da reforma separado por cômodo: tu vês quanto custa cada ambiente e decides onde vale investir mais.</p>
+            <ul class="shop-list">
+              <li>Custo detalhado de cada cômodo</li>
+              <li>Compara cenários antes de fechar com a equipe</li>
+              <li>Prioriza o que fazer agora e o que pode esperar</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai reformar e quer a conta clara antes de começar.</p>
             <div class="shop-foot"><span class="shop-price">R$ 34,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/xmY3MgX" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
         </div>
 
-        <h3 class="shop-group">Calculadoras</h3>
+        <h3 class="shop-group" id="calculadoras">Calculadoras</h3>
         <div class="shop-grid">
           <div class="shop-card">
             <span class="cat">Calculadora</span>
             <h3>Calculadora de Concreto</h3>
+            <p class="shop-desc">Descobre quanto cimento, areia, brita e água a tua concretagem pede — sem faltar no meio nem sobrar saco aberto.</p>
+            <ul class="shop-list">
+              <li>Quantidade de cada material para o volume da peça</li>
+              <li>Compra certa, sem desperdício</li>
+              <li>Serve para laje, viga, pilar e fundação</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai concretar e quer comprar na medida.</p>
             <div class="shop-foot"><span class="shop-price">R$ 19,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/hIzHyNj" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Calculadora</span>
             <h3>Calculadora de Tijolo, Bloco e Argamassa</h3>
+            <p class="shop-desc">Quantos tijolos ou blocos a parede pede e quanta argamassa vai junto, já considerando o tamanho da parede.</p>
+            <ul class="shop-list">
+              <li>Quantidade de tijolo ou bloco por parede</li>
+              <li>Argamassa de assentamento na medida</li>
+              <li>Evita compra a mais e parede parada</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> vai levantar parede e quer a compra fechada.</p>
             <div class="shop-foot"><span class="shop-price">R$ 19,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/qZ0aryy" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
           <div class="shop-card">
             <span class="cat">Calculadora</span>
             <h3>Calculadora de Piso, Rejunte e Pintura</h3>
+            <p class="shop-desc">Quanto piso, rejunte e tinta comprar para o ambiente, com margem para corte e perda — sem voltar à loja no meio do serviço.</p>
+            <ul class="shop-list">
+              <li>Caixas de piso para a área do cômodo</li>
+              <li>Rejunte e tinta na quantidade certa</li>
+              <li>Margem de perda já considerada</li>
+            </ul>
+            <p class="shop-for"><strong>Para quem:</strong> está no acabamento e não quer errar a compra.</p>
             <div class="shop-foot"><span class="shop-price">R$ 14,90</span><a class="btn btn-buy btn-buy-sm" href="https://pay.kiwify.com.br/FEr4DGY" target="_blank" rel="noopener">Comprar agora</a></div>
           </div>
         </div>
