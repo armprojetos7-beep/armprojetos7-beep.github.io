@@ -130,14 +130,14 @@
       .btn svg { flex: none; }
       .cta-note { color: #8fa6c4; font-size: 13.5px; margin: 12px 2px 0; }
       .counter {
-        display: inline-flex; align-items: center; gap: 8px;
-        margin-top: 16px; padding: 7px 14px;
-        border: 1px solid rgba(169,188,214,.4); border-radius: 999px;
-        color: #a9bcd6; font-size: 13.5px;
+        display: inline-flex; align-items: center; gap: 9px;
+        margin-top: 18px; padding: 9px 16px; min-height: 40px;
+        border: 1.5px solid rgba(242,106,27,.65); border-radius: 999px;
+        background: rgba(242,106,27,.14);
+        color: #dbe6f5; font-size: 14.5px; font-weight: 600;
       }
-      .counter[hidden] { display: none; }
       .counter svg { color: var(--orange); flex: none; }
-      .counter strong { color: #fff; font-variant-numeric: tabular-nums; }
+      .counter strong { color: #fff; font-size: 16px; font-variant-numeric: tabular-nums; }
       @media (max-width: 759px) {
         .hero-in { padding-top: 20px; padding-bottom: 24px; }
         .brand { gap: 13px; }
@@ -516,9 +516,9 @@
           </a>
         </div>
         <p class="cta-note">Resposta direta com o engenheiro, sem compromisso. (87) 99634-9753</p>
-        <div class="counter" id="contador" hidden>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span><strong id="contador-numero"></strong> <span id="contador-rotulo">acessos a esta página</span></span>
+        <div class="counter" id="contador" aria-live="polite" title="Contador de visualizações desta página">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span><strong id="contador-numero">…</strong> <span id="contador-rotulo">visualizações desta página</span></span>
         </div>
       </div>
     </header>
@@ -1016,24 +1016,57 @@
     </div>
 
     <script>
-      // Contador real de acessos: cada abertura da página soma 1 no contador
-      // público e o total verdadeiro é exibido. Se o serviço falhar, o selo
-      // fica escondido em vez de mostrar número inventado.
+      // Contador real de visualizações: cada abertura da página soma 1 no
+      // contador público (mesma chave de sempre, sem zerar a contagem) e o
+      // total verdadeiro é exibido. O selo fica sempre visível na página;
+      // se a rede ou o serviço falharem na primeira tentativa, tenta de
+      // novo algumas vezes em vez de o contador simplesmente sumir.
       (function () {
-        var box = document.getElementById("contador");
         var num = document.getElementById("contador-numero");
         var rotulo = document.getElementById("contador-rotulo");
-        if (!box || !num || !window.fetch) return;
-        fetch("https://abacus.jasoncameron.dev/hit/arm-engenharia-alysson-r/pagina-servicos-acessos")
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
-          .then(function (data) {
+        if (!num || !rotulo || !window.fetch) return;
+        var base = "https://abacus.jasoncameron.dev/";
+        var chave = "arm-engenharia-alysson-r/pagina-servicos-acessos";
+        var tentativas = 0;
+
+        function mostrar(total) {
+          num.textContent = total.toLocaleString("pt-BR");
+          rotulo.textContent = total === 1 ? "visualização desta página" : "visualizações desta página";
+        }
+
+        function buscar(acao) {
+          var ctrl = window.AbortController ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+          return fetch(base + acao + "/" + chave, {
+            cache: "no-store",
+            mode: "cors",
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.ok ? r.json() : Promise.reject(new Error(r.status));
+          }).then(function (data) {
             var total = Number(data && data.value);
-            if (!isFinite(total) || total < 1) return;
-            num.textContent = total.toLocaleString("pt-BR");
-            rotulo.textContent = total === 1 ? "acesso a esta página" : "acessos a esta página";
-            box.hidden = false;
-          })
-          .catch(function () { /* sem número falso: selo continua escondido */ });
+            if (!isFinite(total) || total < 1) throw new Error("valor inválido");
+            return total;
+          });
+        }
+
+        function tentar(acao) {
+          tentativas += 1;
+          buscar(acao).then(mostrar).catch(function () {
+            // Depois da primeira tentativa (que soma a visita), as
+            // seguintes só leem o total, para não contar a visita 2x.
+            if (tentativas < 3) {
+              setTimeout(function () { tentar("get"); }, tentativas * 2500);
+            } else if (tentativas < 8) {
+              setTimeout(function () { tentar("get"); }, 20000);
+            }
+            // Se nada responder, o selo continua na página com "…",
+            // nunca some e nunca mostra número inventado.
+          });
+        }
+
+        tentar("hit");
       })();
     </script>
   </body>
