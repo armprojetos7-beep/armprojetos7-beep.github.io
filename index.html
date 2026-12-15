@@ -311,6 +311,55 @@
         font-size: 15.5px;
       }
 
+
+      /* ---------- Mentoria ---------- */
+      .mentoria {
+        background:
+          linear-gradient(rgba(140,175,230,.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(140,175,230,.09) 1px, transparent 1px),
+          linear-gradient(150deg, var(--navy-2), var(--navy) 70%);
+        background-size: 34px 34px, 34px 34px, auto;
+        color: #eef3fb; border-radius: 20px; padding: 26px 22px;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .mentoria .tag {
+        display: inline-block; background: var(--orange); color: #fff;
+        font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase;
+        border-radius: 6px; padding: 4px 10px; margin-bottom: 14px;
+      }
+      .mentoria h3 {
+        font-family: "Barlow Semi Condensed", sans-serif; text-transform: uppercase;
+        font-size: clamp(28px, 6.5vw, 40px); line-height: 1.08; margin: 0 0 10px; max-width: 20ch;
+      }
+      .mentoria > p { color: #c7d5ea; font-size: 16px; line-height: 1.55; margin: 0 0 18px; max-width: 56ch; }
+      .mentoria-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+      .mentoria-topics li {
+        border: 1px solid rgba(169,188,214,.45); color: #dbe6f5;
+        border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 600;
+      }
+      .mentoria-formats { display: grid; grid-template-columns: 1fr; gap: 0 26px; margin-top: 14px; }
+      @media (min-width: 760px) { .mentoria-formats { grid-template-columns: repeat(3, 1fr); } }
+      .format {
+        display: flex; flex-direction: column; gap: 8px;
+        padding: 20px 2px 4px; border-top: 1px solid rgba(169,188,214,.28);
+      }
+      .format .cat {
+        align-self: flex-start; color: var(--orange);
+        font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+      }
+      .format h4 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; }
+      .format p { margin: 0; color: #a9bcd6; font-size: 14.5px; line-height: 1.5; }
+      .format-price {
+        font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700;
+        font-size: 38px; line-height: 1; color: #fff; margin-top: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .format-price small { font-size: 16px; color: #a9bcd6; font-weight: 600; }
+      .format .btn-buy { flex: none; width: 100%; margin-top: auto; padding-top: 13px; padding-bottom: 13px; }
+      .format .spacer { height: 8px; }
+      .mentoria-note { color: #8fa6c4; font-size: 13.5px; margin: 18px 0 0; line-height: 1.5; }
+      .mentoria-note a { color: #dbe6f5; text-underline-offset: 3px; }
+
       /* ---------- Prova e depoimentos ---------- */
       .proof-stats { display: grid; gap: 12px; }
       @media (min-width: 620px) { .proof-stats { grid-template-columns: repeat(3, 1fr); } }
@@ -565,6 +614,7 @@
           <li><a href="#checklists">Checklists e kits · 4</a></li>
           <li><a href="#planilhas">Planilhas · 3</a></li>
           <li><a href="#calculadoras">Calculadoras · 3</a></li>
+          <li><a href="#mentoria">Mentoria ARM Orçamento</a></li>
         </ul>
 
         <div class="product">
@@ -781,8 +831,58 @@
         </div>
       </section>
 
+
+      <section id="mentoria" aria-labelledby="mentoria-titulo">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="mentoria-titulo">Mentoria ARM Orçamento</h2></div>
+        <p class="sec-sub">Aprende orçamento de obra com quem vive de obra, ao vivo pelo Google Meet. Escolhe o formato que cabe no teu momento e garante a tua vaga.</p>
+
+        <div class="mentoria">
+          <span class="tag">Ao vivo pelo Google Meet</span>
+          <h3>Orçamento de obra sem chute, do quantitativo ao preço final</h3>
+          <p>Para <strong>engenheiros recém-formados e técnicos de obra</strong> que querem dominar orçamento, medição e as ferramentas do dia a dia — com a tela compartilhada, conta feita junto e dúvida tirada na hora.</p>
+          <ul class="mentoria-topics">
+            <li>Levantamento de quantitativos</li>
+            <li>Medição de obra</li>
+            <li>SINAPI e tabelas de referência</li>
+            <li>Planilhas de orçamento</li>
+            <li>Plataforma Orçar Fácil</li>
+          </ul>
+
+          <div class="mentoria-formats">
+            <div class="format">
+              <span class="cat">Grupo · mensal</span>
+              <h4>Grupo Mensal Fundador</h4>
+              <p>Encontros ao vivo em grupo pelo Google Meet, aprendendo junto e tirando dúvidas de orçamento, medição e SINAPI mês a mês. Preço de fundador para quem entra agora.</p>
+              <div class="format-price">R$ 147<small>/mês</small></div>
+              <div class="spacer"></div>
+              <a class="btn btn-buy" href="https://pay.kiwify.com.br/RExC314" target="_blank" rel="noopener">Entrar no grupo — R$ 147/mês</a>
+            </div>
+
+            <div class="format">
+              <span class="cat">Individual · pacote</span>
+              <h4>Pacote Individual 4h</h4>
+              <p>Quatro horas só para ti, para montar ou revisar um orçamento completo com calma: quantitativos, SINAPI, planilha e Orçar Fácil aplicados ao teu caso.</p>
+              <div class="format-price">R$ 720</div>
+              <div class="spacer"></div>
+              <a class="btn btn-buy" href="https://pay.kiwify.com.br/mo4el6A" target="_blank" rel="noopener">Comprar pacote — R$ 720</a>
+            </div>
+
+            <div class="format">
+              <span class="cat">Individual · avulsa</span>
+              <h4>Individual 1h</h4>
+              <p>Uma hora ao vivo para destravar aquela dúvida pontual: uma medição, uma composição do SINAPI, uma planilha ou o uso do Orçar Fácil.</p>
+              <div class="format-price">R$ 200</div>
+              <div class="spacer"></div>
+              <a class="btn btn-buy" href="https://pay.kiwify.com.br/iN3QF2Z" target="_blank" rel="noopener">Comprar 1 hora — R$ 200</a>
+            </div>
+          </div>
+
+          <p class="mentoria-note">Pagamento seguro pela Kiwify. Ficou em dúvida sobre qual formato serve para ti? <a href="https://wa.me/5587996349753?text=Ol%C3%A1%20Alysson%2C%20vim%20pelo%20Instagram%20e%20quero%20saber%20mais%20sobre%20a%20Mentoria%20ARM%20Or%C3%A7amento." target="_blank" rel="noopener">Pergunta no WhatsApp antes de comprar →</a></p>
+        </div>
+      </section>
+
       <section id="depoimentos" aria-labelledby="prova-titulo">
-        <div class="sec-head"><span class="sec-num">03</span><h2 id="prova-titulo">Experiência comprovada</h2></div>
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="prova-titulo">Experiência comprovada</h2></div>
         <p class="sec-sub">O que sustenta a ARM hoje, antes de qualquer depoimento:</p>
 
         <div class="proof-stats">
@@ -814,7 +914,7 @@
       </section>
 
       <section aria-labelledby="como-titulo">
-        <div class="sec-head"><span class="sec-num">04</span><h2 id="como-titulo">Como funciona</h2></div>
+        <div class="sec-head"><span class="sec-num">05</span><h2 id="como-titulo">Como funciona</h2></div>
         <p class="sec-sub">Sem enrolação e sem compromisso até tu decidires fechar.</p>
         <div class="steps">
           <div class="step">
@@ -836,7 +936,7 @@
       </section>
 
       <section aria-labelledby="indica-titulo">
-        <div class="sec-head"><span class="sec-num">05</span><h2 id="indica-titulo">Indica para quem vai construir</h2></div>
+        <div class="sec-head"><span class="sec-num">06</span><h2 id="indica-titulo">Indica para quem vai construir</h2></div>
         <p class="sec-sub">Conheces alguém que vai construir, reformar ou regularizar um imóvel? Manda a ARM para essa pessoa.</p>
         <div class="share">
           <h3>Compartilha em um toque</h3>
